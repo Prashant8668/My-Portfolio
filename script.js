@@ -253,31 +253,32 @@ if (contactForm) {
     submitBtn.textContent = 'Sending…';
     submitBtn.disabled = true;
 
-    fetch('https://formsubmit.co/ajax/prashantslk07@gmail.com', {
+    fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json'
       },
       body: JSON.stringify({
+        access_key: "cc122d81-f477-4e84-afd5-96ea342e64c8", 
         name: name,
         email: email,
         message: message,
-        _subject: 'New Portfolio Contact Form Message!'
+        subject: 'New Portfolio Contact Form Message!'
       })
     })
-    .then(response => response.json())
-    .then(data => {
-      showToast('🎉 Message sent successfully!');
-      contactForm.reset();
-      submitBtn.textContent = 'Send Message';
-      submitBtn.disabled = false;
-    })
-    .catch(error => {
-      showToast('❌ Failed to send message.', true);
-      submitBtn.textContent = 'Send Message';
-      submitBtn.disabled = false;
-    });
+      .then(response => response.json())
+      .then(data => {
+        showToast('🎉 Message sent successfully!');
+        contactForm.reset();
+        submitBtn.textContent = 'Send Message';
+        submitBtn.disabled = false;
+      })
+      .catch(error => {
+        showToast('❌ Failed to send message.', true);
+        submitBtn.textContent = 'Send Message';
+        submitBtn.disabled = false;
+      });
   });
 }
 
